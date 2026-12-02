@@ -2,6 +2,8 @@ Use pure Swift to easily and securely communicate with XPC services and Mach ser
 to use your own [`Codable`](https://developer.apple.com/documentation/swift/codable) conforming types to send requests
 to routes you define and receive responses. 
 
+> Based on [trilemma-dev/SecureXPC](https://github.com/trilemma-dev/SecureXPC) 0.8.0, which has not changed since 2023. What this repository adds on top of it is listed in the [releases](https://github.com/MacPaw/SecureXPC/releases).
+
 SecureXPC uses [Swift concurrency](https://docs.swift.org/swift-book/LanguageGuide/Concurrency.html) on macOS 10.15 and
 later allowing clients to make non-blocking asynchronous requests to servers. A closure-based API is also available
 providing compatibility back to OS X 10.10.
@@ -22,7 +24,14 @@ It's built with security in mind, minimizing the opportunities for
 calling process instead of relying on PIDs which are known to be
 [insecure](https://saelo.github.io/presentations/warcon18_dont_trust_the_pid.pdf).
 
-[![](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2Ftrilemma-dev%2FSecureXPC%2Fbadge%3Ftype%3Dswift-versions)](https://swiftpackageindex.com/trilemma-dev/SecureXPC)
+# Installation
+Add the package to `Package.swift`:
+
+```swift
+.package(url: "ssh://git@github.com/MacPaw/SecureXPC.git", from: "1.0.0")
+```
+
+and `SecureXPC` to the dependencies of your target.
 
 # Usage
 The envisioned pattern when using this package is to define routes in a shared file, create a server in one program
